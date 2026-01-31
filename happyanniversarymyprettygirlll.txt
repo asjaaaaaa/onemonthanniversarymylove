@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pretty Girl 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #2b0a12, #5a0f1b); /* cijela stranica dark red */
+  color: #f3d6dc;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* falling hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  color: #ff4d88;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* pages */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(30px);
+}
+
+/* password */
+input {
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+}
+
+/* cats */
+.cats {
+  display: flex;
+  gap: 25px;
+  animation: fadeDown 2s ease forwards;
+}
+
+.cats img {
+  width: 140px;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* titles */
+h1 {
+  font-size: 2.6rem;
+  color: #ff8db5; /* svijetla pink za kontrast */
+  text-align: center;
+  line-height: 1.3;
+  margin: 20px;
+}
+
+/* button */
+button {
+  margin-top: 25px;
+  padding: 14px 34px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff5c8a; /* kontrastni pink button */
+  color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+button:hover { transform: scale(1.05); }
+button:active { transform: scale(0.97); }
+
+/* letter */
+.letter {
+  max-width: 640px;
+  background: #1a050a; /* tamno crvena kutija */
+  color: #f3d6dc;
+  padding: 35px;
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  animation: fadeUp 1.5s ease;
+  text-align: center;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* girls */
+.girls {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.girls img {
+  width: 160px;
+}
+
+.caption {
+  font-size: 0.9rem;
+  color: #cfa4ad;
+  margin-bottom: 15px;
+}
+
+/* Canva embed styling */
+.canva-embed {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-top: 141.4286%;
+  padding-bottom: 0;
+  box-shadow: 0 2px 8px rgba(63,69,81,0.16);
+  margin-top: 1.6em;
+  margin-bottom: 0.9em;
+  overflow: hidden;
+  border-radius: 8px;
+  will-change: transform;
+}
+
+.canva-embed iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0; left: 0;
+  border: none;
+  padding: 0; margin: 0;
+}
+
+/* mobile */
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  .cats img, .girls img { width: 110px; }
+  .letter { margin: 15px; padding: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="page" id="lock">
+  <h1>💖 For my pretty girl 💖</h1>
+  <p>Enter the password</p>
+  <input type="password" id="pass" placeholder="our secret 💌">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page hidden" id="page1">
+
+  <div class="cats">
+    <img src="https://i.pinimg.com/736x/bb/9c/f0/bb9cf0a5dd7f0f5cbc8a186666533179.jpg">
+    <img src="https://i.pinimg.com/736x/da/2b/79/da2b79628ed71470253125cf38d643f0.jpg">
+  </div>
+
+  <h1>
+    To my pretty girl,<br>
+    happy one month anniversary my love 💖
+  </h1>
+
+  <button onclick="openLetter()">Open my letter 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+  <div class="letter">
+
+    <div class="girls">
+      <img src="https://i.pinimg.com/736x/97/b2/dd/97b2ddd9098112901e424b75dc1c65e6.jpg">
+      <img src="https://i.pinimg.com/736x/87/61/03/8761031a1c1627b654d5bbe0373e9265.jpg">
+    </div>
+
+    <div class="caption">that’s us 🤍</div>
+
+    <!-- Canva template embed -->
+    <div class="canva-embed">
+      <iframe loading="lazy" src="https://www.canva.com/design/DAG_6HYaWNk/7Qt7TUh7wZm_WHcvWsyetw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* password */
+function unlock() {
+  const password = "112026"; // PROMIJENI PO ŽELJI
+  if (document.getElementById("pass").value === password) {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("page1").classList.remove("hidden");
+    startHearts();
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+/* page switch */
+function openLetter() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+/* hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
+
